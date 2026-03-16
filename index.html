@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+<meta charset="utf-8">
+<title>hullo...</title>
+
+<style>
+
+/* ---------- Global ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: serif;
+}
+
+body{
+    background:#f0f0f0;
+    line-height:1.4;
+}
+
+/* ---------- Card ---------- */
+
+.card-container{
+    display:flex;
+    justify-content:center;
+    margin-top:120px;
+}
+
+.card{
+    min-width:325px;
+    width:fit-content;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+
+.card-content{
+    padding:22px;
+    text-align:center;
+}
+
+.card-content h1{
+    margin-bottom:8px;
+}
+
+.card-content p{
+    color:#666;
+}
+
+/* ---------- Buttons (UNCHANGED STYLE) ---------- */
+
+.btn{
+    display:inline-block;
+    padding:8px 16px;
+    background-color:#333;
+    text-decoration:none;
+    border-radius:4px;
+    margin-top:16px;
+    color:#fff;
+    cursor:pointer;
+}
+
+/* ---------- Popup System ---------- */
+
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    opacity:0;
+    pointer-events:none;
+    transition:0.35s;
+}
+
+/* dark overlay */
+
+.popup-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+/* popup box */
+
+.popup-box{
+    position:absolute;
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-40%) scale(.9);
+
+    background:white;
+    width:90%;
+    max-width:360px;
+
+    padding:30px;
+    border-radius:16px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+
+    opacity:0;
+    transition:0.35s;
+}
+
+/* popup text */
+
+.popup-box h2{
+    margin-bottom:10px;
+}
+
+.popup-box p{
+    color:#555;
+}
+
+/* close button */
+
+.close-btn{
+    position:absolute;
+    top:12px;
+    right:16px;
+
+    background:none;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    color:#888;
+}
+
+.close-btn:hover{
+    color:#ff4b4b;
+}
+
+/* active popup */
+
+.popup.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.popup.active .popup-box{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.popup-box ul{
+    color: #555;
+    margin-top:12px;
+    padding-left:22px;   /* creates the indentation */
+    text-align:left;     /* keeps list aligned nicely */
+}
+
+.popup-box li{
+    margin-bottom:6px;   /* spacing between items */
+}
+
+.button-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:16px;
+    flex-wrap:wrap;
+}
+
+</style>
+</head>
+
+
+
+<body>
+
+<div class="card-container">
+
+<div class="card">
+<div class="card-content">
+
+<h1>hello there</h1>
+<p>welcome to my corner of the internet!</p>
+
+<div class="button-grid">
+
+<a href="#" class="btn" data-popup="about">about me</a>
+
+<a href="#" class="btn" data-popup="hobbies">hobbies</a>
+
+<a href="#" class="btn" data-popup="contact">contact</a>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+
+
+<!-- ABOUT POPUP -->
+
+<div class="popup" id="about">
+
+<div class="popup-overlay"></div>
+
+<div class="popup-box">
+
+<button class="close-btn">&times;</button>
+
+<h2>in a nutshell</h2>
+<p>i'm andre, yet another wayfaring stranger on this earth of ours. </p>
+
+</div>
+</div>
+
+
+
+<!-- HOBBIES POPUP -->
+
+<div class="popup" id="hobbies">
+
+<div class="popup-overlay"></div>
+
+<div class="popup-box">
+
+<button class="close-btn">&times;</button>
+
+<h2>free time, just for me?</h2>
+
+<p>i like to do a fair deal whenever i can, including but not limited to:</p>
+<ul>
+<li>read a lot</li>
+<li>write a lot</li>
+<li>draw when it suits me</li>
+<li>stare out a window</li>
+<li>not practice my violin</li>
+</ul>
+
+</div>
+</div>
+
+
+<!-- CONTACT POPUP -->
+
+<div class="popup" id="contact">
+
+<div class="popup-overlay"></div>
+
+<div class="popup-box">
+
+<button class="close-btn">&times;</button>
+
+<h2>you've got mail!</h2>
+<p>if you truly want to get in touch, you can reach me the old-fashioned way: via carrier pigeon :)</p>
+
+</div>
+</div>
+
+
+
+<script>
+
+/* open popup */
+
+document.querySelectorAll(".btn").forEach(button => {
+
+button.addEventListener("click", function(e){
+
+e.preventDefault();
+
+let popupId = this.dataset.popup;
+document.getElementById(popupId).classList.add("active");
+
+});
+
+});
+
+
+/* close popup */
+
+document.querySelectorAll(".close-btn, .popup-overlay").forEach(el => {
+
+el.addEventListener("click", function(){
+
+this.closest(".popup").classList.remove("active");
+
+});
+
+});
+
+</script>
+
+
+</body>
+</html>
